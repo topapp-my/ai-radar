@@ -219,9 +219,17 @@ function historyList(){view='history';modal('通知历史'+' · '+db.history.len
 function readOne(i){let h=db.history[i];h.read=true;save();badge();detail(h.model,true)}
 async function check(){
 if(busy)return;busy=true;
+let pending=bulletin()
 let n=db.history.length
 let rs=await Promise.allSettled(['https://openrouter.ai/api/v1/models','https://models.dev/api.json'].map(async(url,i)=>{
 let r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();let a=normalize(i,await r.json());db.feeds[i]=a;db.checked[i]=Date.now()}))
+const snapshot=await pending
+rs.forEach((r,i)=>{
+ const feed=snapshot?.feeds[i+2]
+ if(r.status==='rejected'&&feed?.models?.length&&feed.time>db.checked[i]){
+ db.feeds[i]=feed.models;db.checked[i]=feed.time
+ }
+})
 let errors=rs.flatMap((x,i)=>x.status==='rejected'?[i?'Models.dev':'OpenRouter']:[])
 merge();report=(errors.length?errors.join('、')+' 未连接，沿用快照':'已同步')+' · 新增 '+(db.history.length-n)
 busy=false;render();if(pop.open&&view==='history')historyList()
@@ -274,12 +282,42 @@ tr('Google 预告企业用户将可使用实时语音交互与翻译模型。','
 tr('涉及 Gemini 4 Live 和 Live Translate。团队可关注多语言会议和语音交流场景。此处预告针对企业版，其他产品的开放进度可能不同。','This announcement covers Gemini 4 Live and Live Translate for business. Potential uses include multilingual meetings. Other Google products have separate rollouts.','Pengumuman ini meliputi Gemini 4 Live dan Live Translate untuk perniagaan. Contohnya ialah mesyuarat berbilang bahasa. Pelancaran produk Google lain mungkin berbeza.')]
 ]
 let section=0
+const curated=stories.slice()
+let bulletinTime=''
+function applyBulletin(data){
+ const times=[data.feeds[0]?.time,data.feeds[1]?.time].filter(Boolean)
+ if(!times.length)return
+ bulletinTime=tr('新闻源上次检查','News feeds checked','Suapan disemak')+' · '+dt(Math.min(...times),true)+' MYT'
+ const cleanURL=u=>u.replace(/\/$/,'')
+ const seen=new Set(curated.map(x=>cleanURL(x[3])))
+ const rows=[]
+ for(const x of data.news){
+ if(!/^https:\/\/(openai\.com|blog\.google)\//.test(x.link)||seen.has(cleanURL(x.link)))continue
+ seen.add(cleanURL(x.link))
+ rows.push([x.i?'google':'openai',x.i?'Google':'OpenAI',x.soon?'Coming Soon':dt(x.date),esc(x.link),esc(x.title),esc(x.body),x.soon?dt(x.date):'',x.date])
+ }
+ stories.splice(0,stories.length,...curated,...rows)
+ stories.sort((a,b)=>(b[7]||Date.parse(b[2])||0)-(a[7]||Date.parse(a[2])||0))
+ if(location.hash==='#news')newsPage()
+}
+async function bulletin(){
+ try{
+ const r=await fetch('https://raw.githubusercontent.com/saiban2626-sudo/ai-radar/main/updates.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error()
+ const data=await r.json()
+ applyBulletin(data)
+ try{localStorage.setItem('newsCache',JSON.stringify({...data,feeds:{0:data.feeds[0],1:data.feeds[1]}}))}catch{}
+ return data
+ }catch{return null}
+}
+try{applyBulletin(JSON.parse(localStorage.getItem('newsCache')))}catch{}
+
 function newsPage(k=section){
 section=k
 let tabs=[tr('最新新闻','Latest news','Berita terkini'),'Coming Soon',tr('模型动态','Model updates','Kemas kini model')]
-el('newsroom').innerHTML='<small>AI RADAR　 /　 NEWSROOM</small><h1>'+tr('AI 新闻','AI News','Berita AI')+'</h1><div class=line>'+tabs.map((t,i)=>'<button class="'+(i===k?'on':'')+'" onclick="newsPage('+i+')">'+t+'</button>').join('')+'</div><div class=newsgrid>'+(k===2?models.slice(0,12).map((x,i)=>'<button class=story onclick="detail(models['+i+'])"><span class=line>'+logo(x.p)+esc(label(x.p))+'</span><h2>'+esc(x.name)+'</h2><small>'+dt(x.date)+(x.i?' 发布':' 收录')+' ↗</small></button>').join(''):stories.map(([p,n,d,u,t,b],i)=>(d==='Coming Soon')!==(k===1)?'':'<button class=story onclick="article('+i+')"><div class=row><span class=line>'+logo(p)+n+'</span><span class=tag>'+d+'</span></div><h2>'+t+'</h2><p>'+b+'</p><small class=tail>'+tr('阅读全文','Read story','Baca berita')+'　↗</small></button>').join(''))+'</div><small>'+(k===2?tr('随模型目录同步','Synced with the model directory','Disegerakkan dengan direktori model'):tr('官方公告精选 · 编辑于 2026-12-12','Selected announcements · Edited 12 Dec 2026','Pengumuman pilihan · 12 Dis 2026'))+'</small>'
+el('newsroom').innerHTML='<small>AI RADAR　 /　 NEWSROOM</small><h1>'+tr('AI 新闻','AI News','Berita AI')+'</h1><div class=line>'+tabs.map((t,i)=>'<button class="'+(i===k?'on':'')+'" onclick="newsPage('+i+')">'+t+'</button>').join('')+'</div><small style="display:block;margin:16px 0">'+(k===2?'':bulletinTime)+'</small><div class=newsgrid>'+(k===2?models.slice(0,12).map((x,i)=>'<button class=story onclick="detail(models['+i+'])"><span class=line>'+logo(x.p)+esc(label(x.p))+'</span><h2>'+esc(x.name)+'</h2><small>'+dt(x.date)+(x.i?' 发布':' 收录')+' ↗</small></button>').join(''):stories.map(([p,n,d,u,t,b],i)=>(d==='Coming Soon')!==(k===1)?'':'<button class=story onclick="article('+i+')"><div class=row><span class=line>'+logo(p)+n+'</span><span class=tag>'+d+'</span></div><h2>'+t+'</h2><p>'+b+'</p><small class=tail>'+tr('阅读全文','Read story','Baca berita')+'　↗</small></button>').join(''))+'</div><small>'+(k===2?tr('随模型目录同步','Synced with the model directory','Disegerakkan dengan direktori model'):bulletinTime||tr('官方公告精选 · 编辑于 2026-12-12','Selected announcements · Edited 12 Dec 2026','Pengumuman pilihan · 12 Dis 2026'))+'</small>'
 }
-function article(i){view='article';let [p,n,d,url,t,b,body]=stories[i];modal(t,'<article class=storytext><div class=line>'+logo(p)+n+'　'+d+'</div><p>'+b+'</p><p>'+body+'</p><a target=_blank rel=noopener href="'+url+'">'+tr('阅读官方公告','Read announcement','Baca pengumuman')+' ↗</a></article>')}
+function article(i){view='article';let [p,n,d,url,t,b,body]=stories[i];modal(new DOMParser().parseFromString(t,'text/html').body.textContent,'<article class=storytext><div class=line>'+logo(p)+n+'　'+d+'</div><p>'+b+'</p><p>'+body+'</p><a target=_blank rel=noopener href="'+url+'">'+tr('阅读官方公告','Read announcement','Baca pengumuman')+' ↗</a></article>')}
 el('newsbtn').textContent=tr('AI 新闻','AI News','Berita AI')
 
 
