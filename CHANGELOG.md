@@ -1,0 +1,26 @@
+# AI Radar release history
+
+Dates use Malaysia time for this project record. The initial development was iterative. Only repository-backed releases below have commit references.
+
+## 2026-12-14
+
+- Added the nine-file developer handbook, AI assistant instructions, collaboration guide and product memory. Documentation only.
+
+## 2026-12-13
+
+| Commit | Change |
+|---|---|
+| 28438cd | Published multilingual AI Radar on GitHub Pages |
+| 4a34667 | Added standalone web installation, icons, manifest and offline shell |
+| 4ee0d0e | Added official RSS stories and alternate model snapshots |
+| 45c38a4 | Scheduled the hourly GitHub Actions refresh |
+| 05398a5 | Aligned the mobile header and content at 95% |
+| 41402c7 | Resolved the data source using the current Pages owner after the account rename |
+| 5b0a118 | Updated the Download action in all three languages |
+| c8e7c40 | Applied Download consistently to the mobile prompt |
+
+Recurring snapshot commits are operational updates. Inspect [commit history](https://github.com/topapp-my/ai-radar/commits/main/) for their exact timestamps.
+
+## 2026-12-12 · prototype
+
+Selected AI Radar after exploring other class projects. Iterations introduced the three-family homepage, searchable directory, notification backfill, three languages, news, instructor recommendations and glass navigation. See [project memory](PROJECT_MEMORY.md) for the decisions behind these features.

@@ -1,0 +1,24 @@
+# AI Radar visual and interaction guide
+
+The reference was a blue-grey automotive dashboard with translucent panels, strong alignment and restrained controls. Use that sense of depth for a model tracker. Keep the actual scene specific to AI Radar.
+
+## Identity and layout
+
+- Retain the selected D mark in blue and violet. The top-left logo returns home. The blue mountain and radio telescope panorama frames the home title and MYT check time. Keep live text out of image assets.
+- Use the existing blue-grey glass surfaces, readable light typography, restrained borders and consistent card grid. The manifest theme is #102637. Avoid decorative radar lines, repetitive geometric patterns and large synthetic-looking badges.
+- Use recognizable embedded provider marks and faint brand watermarks on details. Fall back to the name for missing artwork. Do not substitute an unrelated mark.
+- Keep the header sticky with translucent blur on scroll. AI News, AI Models and AI Class stay distinct. No extra Home button, changing button labels or intermediate redirect through Home.
+- At widths up to 900px nav and main use min(1180px,95%). At 320px that leaves about 8px per side before scrollbar effects. Preserve desktop layout. Test the last matching media rule since earlier styles can be overridden.
+- Use champagne gold, a light sweep and restrained sparkles for AI Class only. Keep reduced-motion support and visible focus. Do not rely on color alone for status.
+
+## Content hierarchy
+
+Home keeps three stacked rows for ChatGPT/OpenAI, Claude/Anthropic and DeepSeek. Each row answers which version, when, what it does well and one practical use. Keep version details and history close. Other providers belong in the directory. Popular brands first is editorial ordering, not a measured market-share ranking.
+
+Keep provider, version, date type and source distinct. The detail modal uses brand accents, sections for strengths and examples, expandable source text and an original link. Scroll long content under a persistent title and close control. The bell opens newest-first history with read state and no clear-all button.
+
+The news grid separates latest stories, Coming Soon and model updates. Use Coming Soon alone when a release date is unconfirmed. Distinguish an article date from availability. Keep the instructor photo, recommendation and promotional space separate.
+
+## Language and mobile
+
+Use English on first visit and remember the selected language. Provide Chinese and Malay UI labels with tr in Chinese, English, Malay order. Check the localization walker as well as dynamically built markup. Keep quotes and source names accurate. The action reads Download / 下载 / Muat turun. Browser instructions may still use Install. Keep controls usable with long translated strings.
