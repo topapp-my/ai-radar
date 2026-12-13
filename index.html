@@ -303,7 +303,7 @@ function applyBulletin(data){
 }
 async function bulletin(){
  try{
- const r=await fetch('https://raw.githubusercontent.com/saiban2626-sudo/ai-radar/main/updates.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ const r=await fetch('https://raw.githubusercontent.com/' + (location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'topapp-my') + '/ai-radar/main/updates.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!r.ok)throw Error()
  const data=await r.json()
  applyBulletin(data)
