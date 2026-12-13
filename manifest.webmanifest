@@ -1,0 +1,4 @@
+{
+ "name":"AI Radar – Model Tracker","short_name":"AI Radar","id":"./","start_url":"./","scope":"./","display":"standalone","theme_color":"#102637","background_color":"#102637","description":"Explore AI models, updates, news and classes.",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
+}
