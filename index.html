@@ -342,7 +342,7 @@ window.addEventListener('pageshow',pinBar);pinBar()
 let nativeInstall
 function hideInstall(){el('installApp').hidden=el('installStrip').hidden=true}
 el('installApp').textContent=tr('下载','Download','Muat turun')
-el('installStrip').textContent=tr('安装 AI Radar 到主屏幕','Install AI Radar on your phone','Pasang AI Radar pada telefon')
+el('installStrip').textContent=tr('下载','Download','Muat turun')
 if(navigator.standalone||window.matchMedia('(display-mode: standalone)').matches)hideInstall()
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();nativeInstall=e})
 window.addEventListener('appinstalled',hideInstall)
