@@ -27,7 +27,7 @@ cd ai-radar
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-On Windows use `py -3` if needed. Open [the local preview](http://127.0.0.1:8080/). No dependency installation, build or AI key is needed. The preview reads public feeds. Production service worker registration requires HTTPS in this code. Use Node 22 for the optional sync task.
+On Windows use `py -3` if needed. Open [the local preview](http://127.0.0.1:8080/). No dependency installation or AI key is needed. The preview reads public feeds. Section links such as models/ need the built site: run `node build.mjs` (Node 22 and Chrome; set CHROME_PATH if Chrome is elsewhere), then serve the `_site` folder instead. _site is generated and not committed. Production service worker registration requires HTTPS in this code. Use Node 22 for the optional sync task.
 
 ## Project handbook
 
