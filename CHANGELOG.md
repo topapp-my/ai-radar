@@ -6,6 +6,7 @@ Dates use Malaysia time for this project record. The initial development was ite
 
 - Added the nine-file developer handbook, AI assistant instructions, collaboration guide and product memory. Documentation only.
 - Limited the sync workflow so only main publishes snapshots. Previously a pushed feature branch that changed sync.mjs or the workflow could be pushed to main by the bot, skipping review. Manual runs on other branches now test the script without publishing.
+- Expanded automatic model summaries. Keyword rules now also cover video and audio output, summaries, multilingual, writing, chat, search, health, speed and cost, aliases that point to the latest version, and variants of an existing model. With the 14 December catalog, models showing "Not specified" fell from about 44% to 11%. Automatic summaries are labelled in all three languages. Handwritten briefs now match names regardless of case and punctuation.
 
 ## 2026-12-13
 
