@@ -4,7 +4,7 @@ The reference was a blue-grey automotive dashboard with translucent panels, stro
 
 ## Identity and layout
 
-- Retain the selected D mark in blue and violet. The top-left logo returns home. The blue mountain and radio telescope panorama frames the home title and MYT check time. Keep live text out of image assets.
+- Retain the selected D mark in blue and violet. The top-left logo returns home. The blue mountain and radio telescope panorama frames the home title and MYT check time. Keep live text out of image assets. og.jpg, the 1200×630 link preview image, is a crop of the banner without text.
 - Keep embedded photos light. The banner is a 2172×724 WebP at quality 85 (about 60 KB) and the instructor photo a 320×400 WebP with transparency at quality 88. Resize new photos to about twice their largest displayed size before embedding. Avoid embedding full-size PNG photos, which made the page 3.9 MB.
 - Use the existing blue-grey glass surfaces, readable light typography, restrained borders and consistent card grid. The manifest theme is #102637. Avoid decorative radar lines, repetitive geometric patterns and large synthetic-looking badges.
 - Use recognizable embedded provider marks and faint brand watermarks on details. Fall back to the name for missing artwork. Do not substitute an unrelated mark.

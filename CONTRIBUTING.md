@@ -45,7 +45,7 @@ On the second computer fetch origin, switch to the same branch and run `git pull
 - Use an isolated browser profile for notification tests. Check first-load backfill, repeated checks, one new model, read persistence and an unavailable source. Never clear another user's site data.
 - Check news ordering, duplicates, stale timestamps and Coming Soon labels. Test Download on mobile and desktop. Test offline reload only after a successful HTTPS visit.
 - For sync changes run `node --check sync.mjs`. Copy sync.mjs and updates.json to a temporary directory and run `node sync.mjs` there with network access. Inspect all four timestamps, counts and errors. Verify a failed source retains previous data.
-- After a build, open a page with JavaScript off or read its HTML: the section text, title, canonical and hreflang links must be there. Open a few model pages under models/ in each language, check the version list links and the language selector, and check 320px width.
+- After a build, open a page with JavaScript off or read its HTML: the section text, title, canonical and hreflang links must be there. Open a few model pages under models/ in each language, check the version list links and the language selector, and check 320px width. Check about/ and llms.txt. Paste a page into a structured data validator, such as the Schema.org validator, after changing setMeta or the page shell.
 - Review the diff for credentials, local files and unrelated generated changes. There is no full automated UI suite in this snapshot.
 
 ## Release and recovery
