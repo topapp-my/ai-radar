@@ -7,7 +7,7 @@ Read the shared rules above or open [AGENTS.md](AGENTS.md) explicitly if imports
 ## First session on another computer
 
 1. Confirm the repository is topapp-my/ai-radar and inspect the working tree. Fetch origin and compare the current branch to origin/main. Preserve local changes.
-2. Read the latest commits and the user's current request. Previous chat sessions are private and do not automatically follow a clone.
+2. Read the latest entries in [WORKLOG.md](WORKLOG.md), the latest commits and the user's current request. Previous chat sessions are private and do not follow a clone; the work log is how sessions are handed over.
 3. Locate the affected functions in [the architecture guide](ARCHITECTURE.md). Check [design](DESIGN.md) before touching UI. Treat [the roadmap](ROADMAP.md) as proposals.
 4. Make the requested change, test, inspect the diff and explain any remaining risks. Use a feature branch for collaboration.
 
