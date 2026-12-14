@@ -8,7 +8,7 @@ The reference was a blue-grey automotive dashboard with translucent panels, stro
 - Keep embedded photos light. The banner is a 2172×724 WebP at quality 85 (about 60 KB) and the instructor photo a 320×400 WebP with transparency at quality 88. Resize new photos to about twice their largest displayed size before embedding. Avoid embedding full-size PNG photos, which made the page 3.9 MB.
 - Use the existing blue-grey glass surfaces, readable light typography, restrained borders and consistent card grid. The manifest theme is #102637. Avoid decorative radar lines, repetitive geometric patterns and large synthetic-looking badges.
 - Use recognizable embedded provider marks and faint brand watermarks on details. Fall back to the name for missing artwork. Do not substitute an unrelated mark.
-- Keep the header sticky with translucent blur on scroll. AI News, AI Models and AI Class stay distinct. No extra Home button, changing button labels or intermediate redirect through Home.
+- Keep the header sticky with translucent blur on scroll. AI News, AI Models and AI Class stay distinct. No extra Home button, changing button labels or intermediate redirect through Home. AI News, AI Models and AI Class are links to their own addresses, styled as the former buttons; the current one carries aria-current=page. They switch without reloading, and open in a new tab with Ctrl or middle click.
 - At widths up to 900px nav and main use min(1180px,95%). At 320px that leaves about 8px per side before scrollbar effects. Preserve desktop layout. Test the last matching media rule since earlier styles can be overridden.
 - Use champagne gold, a light sweep and restrained sparkles for AI Class only. Keep reduced-motion support and visible focus. Do not rely on color alone for status.
 
@@ -22,4 +22,4 @@ The news grid separates latest stories, Coming Soon and model updates. Use Comin
 
 ## Language and mobile
 
-Use English on first visit and remember the selected language. Provide Chinese and Malay UI labels with tr in Chinese, English, Malay order. Check the localization walker as well as dynamically built markup. Keep quotes and source names accurate. The action reads Download / 下载 / Muat turun. Browser instructions may still use Install. Keep controls usable with long translated strings.
+Use English on first visit and remember the selected language. Each language has its own address (root, zh/, ms/). Provide Chinese and Malay UI labels with tr in Chinese, English, Malay order. Check the localization walker as well as dynamically built markup. Keep quotes and source names accurate. The action reads Download / 下载 / Muat turun. Browser instructions may still use Install. Keep controls usable with long translated strings.

@@ -32,3 +32,12 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m 'Refresh public AI Radar feeds'
           git push origin HEAD:main
+  # The bot's push does not start other workflows, so rebuild the prerendered pages from the new snapshot here.
+  deploy:
+    needs: sync
+    if: always() && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

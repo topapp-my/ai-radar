@@ -20,6 +20,7 @@ The pivot was driven by presentation clarity. Someone choosing an AI tool should
 8. Mobile delivery uses an installable web app first. Store registration costs were discussed as estimates only. Recheck fees and testing requirements before any purchase. Uploading a native app is a separate project. Keep the mobile 95% width and Download wording.
 9. Prioritize low ongoing cost. Catalog requests read metadata. News comes from public feeds. The scheduled task can run while every personal computer is off. A browser must still open to reconcile local notifications. No paid AI credentials are needed.
 10. Support two computers and multiple contributors. Git history carries shared code. These guides carry the decisions. Use separate logins and short-lived branches. Branch names suggested in conversation were examples. No shared account or permanent personal branches are required.
+11. 14 December 2026: start SEO and GEO with readable pages. Search engines and AI tools saw only the page shell, so every section is now prerendered in each language with its own address: English at the root, Chinese under zh/ and Malay under ms/. Pages publishes from GitHub Actions to allow the build. Separate pages for model versions come next and only for the three home families, ChatGPT, Claude and DeepSeek. A custom domain is planned for later; the build takes its address from Pages, so it needs no code change.
 
 ## Presentation walkthrough
 

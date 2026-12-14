@@ -1,6 +1,6 @@
 # System architecture
 
-A static GitHub Pages app with two independent refresh paths. [index.html](index.html) contains the interface, styles, inline JavaScript, seed records, curated stories and embedded artwork. There is no application server, login database or paid inference call in this version.
+A static GitHub Pages app with two independent refresh paths and a prerendering build step. [index.html](index.html) contains the interface, styles, inline JavaScript, seed records, curated stories and embedded artwork. There is no application server, login database or paid inference call in this version.
 
 ## Data paths
 
@@ -21,9 +21,17 @@ The script loads [updates.json](updates.json), requests the four sources concurr
 
 RSS parsing uses string matching. Only same-origin links with nonfuture dates within 90 days qualify. Each source contributes up to 30 entries with up to 320 description characters. Recent entries within 14 days matching phrases such as “coming soon” or “will launch” receive a preview flag. This heuristic can miss announcements or flag a story about a later rollout. There is no automatic verification of launch dates.
 
+### Pages, languages and the build
+
+Each section has a real address in each language. English sits at the root, Chinese under zh/ and Malay under ms/: `/`, `models/`, `news/`, `class/`, `zh/`, `zh/models/` and so on, 12 pages in all. parsePath reads the section and language from the address and the site root R from what is left, so the same code works under /ai-radar/ and on a future custom domain. pathFor builds relative links from the current page. go switches sections with history.pushState without reloading; popstate restores them. legacyHash rewrites old links such as #models to models/ so shared links keep working. The language comes from the address. The selector saves radarLang and opens the same section in the new language. An English address redirects a visitor who saved Chinese or Malay before; crawlers have no saved choice and get English. setMeta sets the title, description, canonical link and hreflang alternates for each section and language.
+
+[build.mjs](build.mjs) needs Node and Chrome, no packages. It serves the repository locally, opens every section in every language in headless Chrome with ?prerender=1 and saves the resulting HTML in _site/. In prerender mode the page reads the local updates.json instead of the live catalogs, skips check, the unread count and the service worker, empties the sections that are not shown and marks the document with data-prerendered. The build stops if a page lacks that mark or its main content. It keeps the first copy of each repeated embedded logo outside the script and replaces later copies with a 1-pixel placeholder, which the app redraws on load. It then copies the manifest, worker, icons and snapshot, and writes sitemap.xml with hreflang alternates and robots.txt. SITE_URL sets the public address used in canonical links and the sitemap. GitHub only reads robots.txt at a domain root, so it takes effect once the site has its own domain.
+
+[deploy.yml](.github/workflows/deploy.yml) builds and publishes _site to Pages on pushes to main (except updates.json alone) and on manual dispatch. Pages must use the GitHub Actions source. radar.yml calls it after each hourly sync, because a commit made by the bot does not start other workflows. Every deploy therefore carries the newest snapshot in the prerendered text.
+
 ### Browser refresh
 
-- showPage handles #home, #models, #news and #class. merge initializes from saved data or the seed. check runs on load, hourly while open and on returning to a stale tab. Browser timers may pause.
+- showPage shows the section that currentPage reads from the address, updates the nav links and aria-current and calls setMeta. merge initializes from saved data or the seed. check runs on load, hourly while open and on returning to a stale tab. Browser timers may pause.
 - check requests the model endpoints directly with 18-second timeouts. bulletin requests the main branch snapshot from raw.githubusercontent.com using the Pages owner, with topapp-my as fallback. Local preview therefore reads the hosted snapshot, not local updates.json.
 - A failed direct model request can use a newer corresponding snapshot. Otherwise the previous data remains. Last updated uses the older of the two model check times in MYT. It is not a release date.
 - normalize in both files maps aliases, strips selected punctuation, filters unsupported entries and builds provider/model keys. model.i = 0 means OpenRouter listing, 1 means Models.dev release. merge keeps source records and favors a release date on a match. Aliases and coding tags are approximate.
@@ -41,4 +49,4 @@ RSS parsing uses string matching. Only same-origin links with nonfuture dates wi
 
 The first catalog establishes a baseline. A one-time 30-day backfill checks normalized display names and marks entries archive. Later unseen model keys create local unread records at discovery time. readOne preserves records. There is no cloud notification account. Different devices, profiles and origins have separate histories. Clearing site data can erase them.
 
-[manifest.webmanifest](manifest.webmanifest) uses relative scope and start URL. HTTPS registers the worker, which prefers network for same-origin shell requests and falls back to cached navigation, manifest and icons. External API calls bypass it. Bump shell cache versions carefully and test existing installs. No push subscription or background phone delivery exists.
+[manifest.webmanifest](manifest.webmanifest) uses relative scope and start URL. HTTPS registers the worker at the site root. It prefers the network for page visits and the shell files, caches each page under its own address and offline falls back to that page or else the home page, whose app shows the right section. External API calls bypass it. Bump shell cache versions carefully and test existing installs. No push subscription or background phone delivery exists.
