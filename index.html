@@ -82,7 +82,7 @@ small,.dim{color:var(--ice)}button,input,select,a,#sync,#navbtn{color:#f6fbff;ba
 @keyframes halo{50%{box-shadow:inset 0 1px 2px white,inset 0 -2px 3px #b2751b5c,0 0 23px #ffc04599,0 2px 12px #87501655}}
 @media(max-width:850px){#classbtn,#classbtn[aria-current=page]{padding:6px 12px 6px 7px;min-height:36px;gap:4px}}
 @media(prefers-reduced-motion:reduce){#classbtn,#classbtn[aria-current=page],#classbtn:after,.jewels i,.tipstar{animation:none}}
-</style><style>.autonote{display:block;margin-top:6px;font-size:12px;color:#c9dbe5}#inside .autonote{margin-top:12px}nav a.navlink{margin:0;display:inline-flex;align-items:center;justify-content:center;text-align:center}@media(max-width:900px){nav a.navlink:not(#classbtn){min-height:40px}}</style><style>#navbtn.sel{background:#ffffff26;border-color:#ffffff66}</style><style>#home .intro #last{background:none;backdrop-filter:none;padding:0;border:0;color:#d1e2eb;font-size:12px;font-weight:400;letter-spacing:.15px}#home .intro #last:before{content:none}</style><style>.instructorPhoto{display:block;width:102px;height:110px;object-fit:cover;object-position:center top;border-radius:16px;background:#dbe7ee;border:1px solid #ffffff3d}#inside .instructorPhoto{float:right;width:134px;height:155px;margin:0 0 15px 20px}@media(max-width:520px){#inside .instructorPhoto{width:96px;height:108px}.teacher .instructorPhoto{width:82px;height:90px}}</style><style>
+</style><style>.autonote{display:block;margin-top:6px;font-size:12px;color:#c9dbe5}#inside .autonote{margin-top:12px}h3 a.modellink{color:inherit;text-decoration:none}h3 a.modellink:hover{text-decoration:underline}.pagelink{display:block;margin-top:14px;font-weight:600}nav a.navlink{margin:0;display:inline-flex;align-items:center;justify-content:center;text-align:center}@media(max-width:900px){nav a.navlink:not(#classbtn){min-height:40px}}</style><style>#navbtn.sel{background:#ffffff26;border-color:#ffffff66}</style><style>#home .intro #last{background:none;backdrop-filter:none;padding:0;border:0;color:#d1e2eb;font-size:12px;font-weight:400;letter-spacing:.15px}#home .intro #last:before{content:none}</style><style>.instructorPhoto{display:block;width:102px;height:110px;object-fit:cover;object-position:center top;border-radius:16px;background:#dbe7ee;border:1px solid #ffffff3d}#inside .instructorPhoto{float:right;width:134px;height:155px;margin:0 0 15px 20px}@media(max-width:520px){#inside .instructorPhoto{width:96px;height:108px}.teacher .instructorPhoto{width:82px;height:90px}}</style><style>
 html{scroll-padding-top:92px}
 body>header{position:sticky;top:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background-color .22s,box-shadow .22s,border-color .22s}
 body>header.scrolled{background:rgba(12,31,44,.74);backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);box-shadow:0 6px 24px #09152233;border-color:#ffffff24}
@@ -166,6 +166,7 @@ el('lead').textContent=n?'点击右上角铃铛查看新增模型和全部历史
 // build.mjs prerenders each one with ?prerender=1. Old #models style links are mapped to paths on load.
 const pages=['models','news','class'],langDirs=['zh/','','ms/']
 function parsePath(p){let s=p.replace(/index\.html$/,'').split('/').filter(Boolean),page='home',lang=1
+if(s[s.length-2]==='models'&&!pages.includes(s[s.length-1]))s.pop()
 if(pages.includes(s[s.length-1]))page=s.pop()
 if(s[s.length-1]==='zh'||s[s.length-1]==='ms')lang=s.pop()==='zh'?0:2
 return {root:'/'+s.map(x=>x+'/').join(''),page,lang}}
@@ -231,7 +232,15 @@ function spotlight(){el('last').textContent=tr('上次更新','Last updated','Ke
 el('featured').innerHTML=focusBrands.map(([id,n,p,c,w],i)=>{
 let x=family(i)[0];if(!x)return ''
 let [strong,use]=explain(x)
-return '<div class=feature style="--accent:'+c+';--wash:'+w+'"><section>'+logo(id,'water')+'<span>'+p+'</span><h2>'+logo(id)+n+'</h2><time>'+dt(x.date).replaceAll('-','.')+(x.i?' 发布':' 收录')+'</time></section><article><h3>'+esc(x.name)+'</h3><p><b>强项</b>'+esc(strong)+'</p><p><b>能做什么</b>'+esc(use)+'</p>'+autoNote(x)+'</article><aside><button class=more onclick="detail(family('+i+')[0])">版本详情　↗</button><button onclick="versions('+i+')">历次更新</button></aside></div>'}).join('')}
+return '<div class=feature style="--accent:'+c+';--wash:'+w+'"><section>'+logo(id,'water')+'<span>'+p+'</span><h2>'+logo(id)+n+'</h2><time>'+dt(x.date).replaceAll('-','.')+(x.i?' 发布':' 收录')+'</time></section><article><h3><a class=modellink href="'+modelPath(x)+'">'+esc(x.name)+'</a></h3><p><b>强项</b>'+esc(strong)+'</p><p><b>能做什么</b>'+esc(use)+'</p>'+autoNote(x)+'</article><aside><button class=more onclick="detail(family('+i+')[0])">版本详情　↗</button><button onclick="versions('+i+')">历次更新</button></aside></div>'}).join('')}
+// Model pages: build.mjs writes a lightweight page for every version of the three home families at
+// models/<slug>/ in each language. exportModels hands it the data, already translated, as JSON.
+const slugOf=name=>String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const modelPath=x=>pathFor('models')+slugOf(x.name)+'/'
+function exportModels(){
+const T=s=>translate(s),data={lang:language,labels:{strong:T('强项'),use:T('能做什么'),released:T('发布'),listed:T('收录'),context:T('上下文'),auto:T('根据目录说明自动整理'),original:['目录原文','Original description','Keterangan asal'][language],history:T('历次更新'),sources:tr('来源','Sources','Sumber'),releaseDate:T('发布日期'),listing:T('目录收录 · MYT'),open:tr('打开 AI Radar 查看全部模型 →','Open AI Radar to see every model →','Buka AI Radar untuk melihat semua model →'),about:tr('发布日期、强项与来源','release date, strengths and sources','tarikh, kekuatan dan sumber'),note:T('按公开目录展示，收录时间可能晚于发布。时间均为马来西亚时间。'),news:el('newsbtn').textContent,models:el('navbtn').textContent,tagline:T('模型雷达')},
+families:focusBrands.map(([id,n,p,c,w],i)=>({id,name:n,provider:p,accent:c,wash:w,logo:logo(id),water:logo(id,'water'),models:family(i).map(x=>{const [strong,use]=explain(x);return {slug:slugOf(x.name),name:x.name,id:x.id,date:dt(x.date),i:x.i,strong:T(strong),use:T(use),auto:!curatedBrief(x),tags:x.tags.map(T),context:x.context?Math.round(x.context/1000)+'K':'',info:x.info||'',sources:x.sources.filter(v=>/^https:\/\//.test(v.url)).map(v=>({i:v.i,url:v.url,date:dt(v.date,!v.i)}))}})}))}
+const n=document.createElement('script');n.type='application/json';n.id='export';n.textContent=JSON.stringify(data).replaceAll('<','\\u003c');document.body.append(n)}
 function versions(i){view='versions';modal(focusBrands[i][1]+' · 历次更新',family(i).map((x,j)=>'<button class=notice onclick="detail(family('+i+')['+j+'])"><small>'+dt(x.date)+(x.i?' 发布':' 收录')+'</small><br><b>'+esc(x.name)+'</b><br>'+esc(explain(x).join(' · '))+'</button>').join(''))}
 
 function render(){spotlight();if(currentPage()==='news')newsPage();
@@ -264,6 +273,7 @@ let content='<div style="--wash:'+brand[4]+';--accent:'+brand[3]+'"><div class=i
 content+=explain(x).map((v,i)=>'<div class=featurebox><div><b>'+labels[i]+'</b><p>'+esc(v)+'</p></div></div>').join('')+autoNote(x)
 if(x.info)content+='<details class=notes><summary>'+['目录原文','Original description','Keterangan asal'][language]+'</summary><p>'+esc(x.info)+'</p></details>'
 content+='<div class=sources>'+x.sources.map(v=>'<a target=_blank rel=noopener href="'+esc(v.url)+'">'+(v.i?'Models.dev':'OpenRouter')+' ↗<small>'+dt(v.date,!v.i)+(v.i?' 发布日期':' 目录收录 · MYT')+'</small></a>').join('')+'</div></div>'
+if(idx>=0&&family(idx).includes(x))content+='<a class=pagelink href="'+modelPath(x)+'">'+tr('打开此版本的独立网页','Open this version\'s page','Buka halaman versi ini')+' →</a>'
 modal(x.name,content+(back?'<br><button onclick="historyList()">← 通知历史</button>':prev>=0?'<br><button onclick="versions('+prev+')">← 历次更新</button>':''))
 }
 function historyList(){view='history';modal('通知历史'+' · '+db.history.length,db.history.length?db.history.map((h,i)=>'<button class="notice '+(h.read?'':'unread')+'" onclick="readOne('+i+')">'+logo(h.model.p,'miniLogo')+'<small>'+(h.archive?dt(h.time,!h.model.i)+(h.model.i?' · 发布日期':' MYT · 目录收录')+' · '+['历史补录','Backfilled','Rekod terdahulu'][language]:dt(h.time,true)+' MYT')+' · '+(h.read?'已读':'● 未读')+'</small><br><b>'+esc(label(h.model.p))+' · '+esc(h.model.name)+'</b><br><small>'+esc(h.model.sources.find(v=>v.i===h.model.i)?.i?'Models.dev':'OpenRouter')+'</small>'+'</button>').join(''):'<p>还没有通知。首次加载的目录作为基准，发现新模型时会在这里留下记录。已读后仍可回看。</p>')}
@@ -388,7 +398,7 @@ legacyHash()
 // Prerendering reads the snapshot built with this page, never the live catalogs, and leaves out browser-only state such as the unread count.
 if(prerender)fetch(R+'updates.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{db.feeds=[d.feeds[2].models,d.feeds[3].models];db.checked=[d.feeds[2].time,d.feeds[3].time];applyBulletin(d);showPage();merge();el('count').hidden=true;el('count').textContent=''
 const page=currentPage();for(const [id,p] of [['featured','home'],['cards','models'],['newsroom','news'],['classes','class']])if(p!==page)el(id).innerHTML=''
-document.documentElement.dataset.prerendered=page})
+if(params.get('export')==='models'){exportModels();document.documentElement.dataset.prerendered='export'}else document.documentElement.dataset.prerendered=page})
 else{showPage();merge();check();setInterval(check,hour);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-Math.min(...db.checked)>hour)check()})}
 const stickyBar=document.querySelector('body>header')
 function pinBar(){stickyBar.classList.toggle('scrolled',window.scrollY>2)}
