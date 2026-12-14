@@ -1,6 +1,6 @@
 # AI Radar
 
-[Open AI Radar](https://topapp-my.github.io/ai-radar/) · [Model directory](https://topapp-my.github.io/ai-radar/#models) · [News](https://topapp-my.github.io/ai-radar/#news) · [AI Class](https://topapp-my.github.io/ai-radar/#class)
+[Open AI Radar](https://topapp-my.github.io/ai-radar/) · [Model directory](https://topapp-my.github.io/ai-radar/models/) · [News](https://topapp-my.github.io/ai-radar/news/) · [AI Class](https://topapp-my.github.io/ai-radar/class/) · [About](https://topapp-my.github.io/ai-radar/about/)
 
 AI Radar helps people choose a model for a job, check what changed and revisit updates they missed. It tracks selected catalogs. A listing date may be later than the vendor's announcement.
 
