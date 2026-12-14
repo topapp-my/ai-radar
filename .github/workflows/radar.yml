@@ -4,6 +4,8 @@ on:
     - cron: '23 * * * *'
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - sync.mjs
       - .github/workflows/radar.yml
@@ -21,7 +23,8 @@ jobs:
           node-version: 22
       - run: node sync.mjs
       - name: Publish snapshot including successful sources
-        if: always() && hashFiles('updates.json') != ''
+        # Only main publishes. A manual run on another branch tests sync.mjs without pushing that branch to main.
+        if: always() && github.ref == 'refs/heads/main' && hashFiles('updates.json') != ''
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

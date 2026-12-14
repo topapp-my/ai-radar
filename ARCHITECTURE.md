@@ -15,7 +15,7 @@ Browser model indexes 0 and 1 correspond to snapshot indexes 2 and 3. Keep this 
 
 ### Scheduled refresh
 
-[radar.yml](.github/workflows/radar.yml) runs [sync.mjs](sync.mjs) on Node 22 in a standard Ubuntu runner. Cron targets minute 23 of each hour. Manual dispatch and pushes changing the script or workflow also trigger it. The job has contents write access and serializes runs under radar-sync.
+[radar.yml](.github/workflows/radar.yml) runs [sync.mjs](sync.mjs) on Node 22 in a standard Ubuntu runner. Cron targets minute 23 of each hour. Manual dispatch and pushes to main that change the script or workflow also trigger it. The job has contents write access and serializes runs under radar-sync. Only runs on main publish updates.json. A manual run on a feature branch executes sync.mjs as a test and pushes nothing. Pushes to feature branches do not trigger it.
 
 The script loads [updates.json](updates.json), requests the four sources concurrently with 30-second timeouts, replaces successful slices and writes the combined snapshot. It rejects model feeds below 40 normalized records. On individual failure it sets a failing exit code but the publishing step can still commit successful sources. Review each source timestamp even when a commit exists.
 
