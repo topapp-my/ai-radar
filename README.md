@@ -36,6 +36,7 @@ On Windows use `py -3` if needed. Open [the local preview](http://127.0.0.1:8080
 | Claude Code or Codex | [Claude instructions](CLAUDE.md) · [Shared agent rules](AGENTS.md) |
 | Work across two computers | [Contribution and release guide](CONTRIBUTING.md) |
 | Understand the system | [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md) |
+| See what was done in each session | [Work log](WORKLOG.md) |
 | Understand decisions | [Project memory](PROJECT_MEMORY.md) |
 | Follow changes | [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) |
 

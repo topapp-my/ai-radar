@@ -4,6 +4,7 @@ Applies to the entire repository. Keep Claude Code and Codex aligned through thi
 
 ## Before editing
 
+- Two people work on this project. Read the latest entries in [the work log](WORKLOG.md) first, every session, to see what the other person discussed, decided and left open.
 - Read [README](README.md), [project decisions](PROJECT_MEMORY.md) and [collaboration rules](CONTRIBUTING.md). Inspect git status, branch, remotes, recent changes and relevant code.
 - Use the current repository as the implementation reference. Verify feature claims and dates against linked sources. Historical demos and screenshots age quickly.
 - Avoid sweeping format changes to index.html. It includes large images, inline scripts, styles, curated copy and a seed catalog. Never replace it from an older export.
@@ -19,3 +20,5 @@ Applies to the entire repository. Keep Claude Code and Codex aligned through thi
 ## Finish
 
 Follow the checks in [CONTRIBUTING.md](CONTRIBUTING.md). Report actual tests, skipped checks, commit or PR and deployment status. Update [CHANGELOG.md](CHANGELOG.md) for shipped changes and record stable decisions without copying conversation logs. Do not claim that a local edit is deployed.
+
+Before ending every session, add a dated entry at the top of [WORKLOG.md](WORKLOG.md): what was discussed, decided and done, what is live or only local, what was not verified and what is open. Do this even when nothing was committed. Summarise; do not paste the conversation or personal details. Commit it with the session's work, or on its own branch if there is none.

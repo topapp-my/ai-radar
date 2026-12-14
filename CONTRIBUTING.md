@@ -13,6 +13,8 @@ git fetch origin
 git log -5 --oneline origin/main
 ```
 
+Then read the newest entries in [WORKLOG.md](WORKLOG.md) to see what the other contributor did and left open. Add your own entry at the top before you stop work.
+
 If changes are present, identify their owner and save them on the correct branch before switching. For a clean tree and a new task use a unique branch name, for example
 
 ```sh
