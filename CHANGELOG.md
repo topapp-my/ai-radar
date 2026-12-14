@@ -5,6 +5,7 @@ Dates use Malaysia time for this project record. The initial development was ite
 ## 2026-12-14
 
 - Added the nine-file developer handbook, AI assistant instructions, collaboration guide and product memory. Documentation only.
+- Limited the sync workflow so only main publishes snapshots. Previously a pushed feature branch that changed sync.mjs or the workflow could be pushed to main by the bot, skipping review. Manual runs on other branches now test the script without publishing.
 
 ## 2026-12-13
 
